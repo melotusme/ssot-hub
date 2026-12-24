@@ -1,0 +1,167 @@
+.mac-alerts .panel-heading {
+  border-bottom: 1px solid var(--line);
+}
+.mac-alerts .panel-heading p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.mac-alerts .panel-heading button {
+  flex-shrink: 0;
+}
+.mac-device {
+  font-size: 13px;
+  padding: 20px;
+  background: var(--surface);
+}
+.mac-device + .mac-device {
+  border-top: 1px solid var(--line);
+}
+.mac-device-grid {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.65fr) 128px 1fr 1.2fr 0.95fr 265px;
+  align-items: center;
+  gap: 14px;
+}
+.mac-name {
+  overflow-wrap: anywhere;
+}
+.mac-name strong {
+  font-size: 14px;
+}
+.mac-device small {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.mac-name small {
+  margin: 4px 0 0;
+}
+.mac-controls,
+.mac-notice,
+.mac-explain,
+.mac-wait {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.mac-controls {
+  justify-content: flex-end;
+}
+.mac-controls button {
+  font-size: 12px;
+  padding: 8px 10px;
+}
+.mac-wait {
+  grid-column: 2 / 6;
+  color: var(--muted);
+}
+.mac-notice {
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 12px 20px;
+  font-size: 13px;
+}
+.mac-explain {
+  align-items: flex-start;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.85;
+  padding: 16px 6px 24px;
+}
+.mac-explain svg {
+  margin-top: 3px;
+}
+.mac-device [role="alert"] {
+  margin-top: 10px;
+  line-height: 1.6;
+  color: #a53c32;
+}
+.mac-tip {
+  position: relative;
+  border-bottom: 1px dotted var(--muted);
+  cursor: help;
+}
+.mac-tip:is(:hover, :focus-visible)::after {
+  position: absolute;
+  content: attr(data-tip);
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(220px, 42vw);
+  box-sizing: border-box;
+  color: white;
+  background: #27333f;
+  border-radius: var(--list-radius);
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.65;
+  pointer-events: none;
+  z-index: 2;
+}
+.mac-quiet {
+  color: var(--accent);
+  font-weight: 600;
+}
+.mac-choice {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  margin: 14px 0 6px;
+  line-height: 1.65;
+  font-size: 13px;
+}
+.mac-choice input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+.dialog .mac-choice-note {
+  font-size: 12px;
+  margin: 0 0 16px 21px;
+}
+@media (max-width: 1260px) {
+  .mac-device-grid {
+    grid-template-columns: 1.6fr 128px 1fr 1.1fr 1fr;
+  }
+  .mac-controls {
+    grid-column: 1 / -1;
+  }
+  .mac-device-grid > :nth-child(5) .mac-tip::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+@media (max-width: 680px) {
+  .mac-device-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .mac-name,
+  .mac-auto,
+  .mac-wait {
+    grid-column: 1 / -1;
+  }
+  .mac-device-grid > :nth-child(3) .mac-tip::after {
+    left: 0;
+    transform: none;
+  }
+  .mac-controls {
+    flex-wrap: wrap;
+  }
+}
+
+.mac-auto {
+  padding: 7px 10px;
+  justify-content: space-between;
+  text-align: left;
+  background: var(--list-soft);
+  border-color: var(--line);
+}
+.mac-auto svg {
+  color: var(--accent);
+}
+.dialog .mac-auth {
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 12px;
+  border-radius: 8px;
+}

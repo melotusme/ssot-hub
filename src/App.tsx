@@ -4,6 +4,7 @@ import {
   ArrowDownToLine,
   ArrowRight,
   ArrowUpRight,
+  BellRing,
   Box,
   Check,
   ChevronRight,
@@ -55,6 +56,7 @@ import {
 import "./App.css";
 import "./responsive.css";
 import ShortcutsPage from "./ShortcutsPage";
+import MacAlertsPage from "./MacAlertsPage";
 import SyncPanel from "./SyncPanel";
 import BackupPanel from "./BackupPanel";
 import NetworkImport from "./NetworkImport";
@@ -81,7 +83,9 @@ const icons = {
   resource: Library,
   config: FileCode2,
 };
-type View = "overview" | Kind | "history" | "settings" | "shortcuts";
+const isMac = navigator.platform.startsWith("Mac");
+type View =
+  "overview" | Kind | "history" | "settings" | "shortcuts" | "mac-alerts";
 type Modal =
   | { type: "edit"; asset: Asset }
   | { type: "link"; asset: Asset; relation?: string }
@@ -465,7 +469,9 @@ export default function App() {
           ? "数据与备份"
           : view === "shortcuts"
             ? "应用快捷键"
-            : names[view];
+            : view === "mac-alerts"
+              ? "macOS 更新"
+              : names[view];
   const goAsset = (a: Asset) => {
     setView(a.kind);
     setQuery("");
@@ -540,6 +546,15 @@ export default function App() {
             <LayoutDashboard size={18} />
             资产总览
           </button>
+          {isMac && (
+            <button
+              className={view === "mac-alerts" ? "nav active" : "nav"}
+              onClick={() => navigate("mac-alerts")}
+            >
+              <BellRing size={18} />
+              macOS 更新
+            </button>
+          )}
           {groups.map((g) => (
             <div key={g.name}>
               <div className="nav-label">{g.name}</div>
@@ -581,7 +596,7 @@ export default function App() {
           </button>
           <div className="local-indicator">
             <span />
-            本地优先 <small>v0.2.2</small>
+            本地优先 <small>v0.3.0</small>
           </div>
         </div>
       </aside>
@@ -622,6 +637,7 @@ export default function App() {
               <option value="history">变更记录</option>
               <option value="settings">数据与备份 / 同步</option>
               <option value="shortcuts">应用快捷键</option>
+              {isMac && <option value="mac-alerts">macOS 更新</option>}
             </select>
           </label>
           <div className="page-head">
@@ -638,14 +654,17 @@ export default function App() {
                     ? "每一次变更，都保留来处。"
                     : view === "shortcuts"
                       ? "选好应用，设好按键，直接维护你的启动代码。"
-                      : view === "settings"
-                        ? "为你的台账保留一份可恢复、可交接的副本。"
-                        : `集中管理${names[view]}，掌握状态、用途与关联。`}
+                      : view === "mac-alerts"
+                        ? "分别管理每台 Mac 的自动下载、自动安装和升级提醒。"
+                        : view === "settings"
+                          ? "为你的台账保留一份可恢复、可交接的副本。"
+                          : `集中管理${names[view]}，掌握状态、用途与关联。`}
               </p>
             </div>
             <div className="head-actions">
               {view !== "history" &&
                 view !== "settings" &&
+                view !== "mac-alerts" &&
                 view !== "shortcuts" && (
                   <>
                     <button
@@ -708,6 +727,8 @@ export default function App() {
             </div>
           ) : view === "shortcuts" ? (
             <ShortcutsPage />
+          ) : view === "mac-alerts" ? (
+            <MacAlertsPage />
           ) : view === "settings" ? (
             <div className="settings-grid">
               <AiPanel />

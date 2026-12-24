@@ -39,6 +39,8 @@ export const commands = {
 	shortcut_save: (path: string, revision: string, change: Change_Deserialize) => __TAURI_INVOKE<Source>("shortcut_save", { path, revision, change }),
 	shortcut_create_ahk: (path: string) => __TAURI_INVOKE<Source>("shortcut_create_ahk", { path }),
 	shortcut_application: (path: string) => __TAURI_INVOKE<[string, string]>("shortcut_application", { path }),
+	mac_alert_targets: () => __TAURI_INVOKE<AlertTarget[]>("mac_alert_targets"),
+	mac_alerts: (alias: string, change: AlertChange_Deserialize | null) => __TAURI_INVOKE<AlertStatus_Serialize>("mac_alerts", { alias, change }),
 	ai_settings: () => __TAURI_INVOKE<AiSettings_Serialize>("ai_settings"),
 	/**  `api_key`: omit to keep the stored key, "" to remove it. */
 	ai_save_provider: (provider: Provider_Deserialize, apiKey: string | null) => __TAURI_INVOKE<AiSettings_Serialize>("ai_save_provider", { provider, apiKey }),
@@ -61,6 +63,8 @@ export const commands = {
 };
 
 /* Types */
+export type AgentState = "off" | "on" | "pending" | "conflict";
+
 export type AiSettings = AiSettings_Serialize | AiSettings_Deserialize;
 
 export type AiSettings_Deserialize = {
@@ -71,6 +75,60 @@ export type AiSettings_Deserialize = {
 export type AiSettings_Serialize = {
 	providers: Provider_Serialize[],
 	active: string | null,
+};
+
+export type AlertAction = "hide" | "watch" | "restore" | "enable" | "disable";
+
+export type AlertChange = AlertChange_Serialize | AlertChange_Deserialize;
+
+export type AlertChange_Deserialize = {
+	action: AlertAction,
+	expected: AlertStatus_Deserialize,
+	resetLegacy: boolean,
+	refreshDock: boolean,
+};
+
+export type AlertChange_Serialize = {
+	action: AlertAction,
+	expected: AlertStatus_Serialize,
+	resetLegacy: boolean,
+	refreshDock: boolean,
+};
+
+export type AlertStatus = AlertStatus_Serialize | AlertStatus_Deserialize;
+
+export type AlertStatus_Deserialize = {
+	model: string,
+	version: string,
+	download?: boolean | null,
+	install?: boolean | null,
+	regular?: string | null,
+	major?: string | null,
+	deferred: number,
+	badge: boolean,
+	legacy: boolean,
+	unknown: boolean,
+	agent: AgentState,
+};
+
+export type AlertStatus_Serialize = {
+	model: string,
+	version: string,
+	download: boolean | null,
+	install: boolean | null,
+	regular: string | null,
+	major: string | null,
+	deferred: number,
+	badge: boolean,
+	legacy: boolean,
+	unknown: boolean,
+	agent: AgentState,
+};
+
+export type AlertTarget = {
+	alias: string,
+	label: string,
+	model: string,
 };
 
 export type ApiKind = 

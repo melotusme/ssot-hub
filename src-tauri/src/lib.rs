@@ -1,6 +1,7 @@
 mod ai;
 mod dav_connection;
 mod importers;
+mod mac_alerts;
 mod migrate;
 mod schema;
 mod shortcuts;
@@ -385,6 +386,8 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
             shortcut_save,
             shortcut_create_ahk,
             shortcut_application,
+            mac_alerts::mac_alert_targets,
+            mac_alerts::mac_alerts,
             ai::ai_settings,
             ai::ai_save_provider,
             ai::ai_remove_provider,

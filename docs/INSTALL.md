@@ -1,34 +1,34 @@
-# 0.2.2 预览版安装（preview.2 起由 CI 构建）
+# 0.3.0 预览版安装
 
-公开仓库：<https://github.com/melotusme/ssot-hub>，不需要 GitHub 登录。发行记录：<https://github.com/melotusme/ssot-hub/releases/tag/v0.2.2-preview.2>。
+公开仓库：<https://github.com/melotusme/ssot-hub>，不需要 GitHub 登录。发行记录：<https://github.com/melotusme/ssot-hub/releases/tag/v0.3.0-preview.1>。
 
-0.2.2 把快照写成版本 3，并增加资源副本、网络节点和盘点依据；旧的版本 1/2 快照仍可打开。升级前在旧版「数据与备份」保存备份。
+0.3.0 在 Mac 桌面端增加[自动下载、安装和升级提醒管理](../README.md#macos-更新030)。打开页面只读取状态，不会自动修改系统设置。Windows 版不显示此入口。
 
-这是桌面预览版（macOS / Windows），不是正式版。升级前在旧版「数据与备份」保存备份；v2 写入后不要用旧版修改数据。没有应用内自动更新。
+这是桌面预览版，没有应用内自动更新。升级前在旧版「数据与备份」保存台账备份。可读入旧版快照，写入版本 4 后请统一使用新版客户端。
 
 ## macOS Apple Silicon
 
 `SSOT.Hub.macos.arm64.tar.gz` 包含 `.app`，不支持 Intel 原生运行。仅 ad-hoc 签名，未 Apple 公证；首次打开可能被 Gatekeeper 拦截。核对校验值和来源后，按 macOS「隐私与安全性」的单应用提示处理，不关闭全局安全保护。
 
 ```sh
-base=https://github.com/melotusme/ssot-hub/releases/download/v0.2.2-preview.2
-mkdir ssot-hub-0.2.2-mac && cd ssot-hub-0.2.2-mac
+base=https://github.com/melotusme/ssot-hub/releases/download/v0.3.0-preview.1
+mkdir ssot-hub-0.3.0-mac && cd ssot-hub-0.3.0-mac
 curl -fsSLO "$base/SSOT.Hub.macos.arm64.tar.gz" && curl -fsSLO "$base/SHA256SUMS"
 grep '  SSOT.Hub.macos.arm64.tar.gz$' SHA256SUMS | shasum -a 256 -c -
 tar -xzf SSOT.Hub.macos.arm64.tar.gz
 codesign --verify --deep --strict 'SSOT Hub.app'
 ```
 
-校验通过后退出旧版，将 `.app` 放入所选应用目录；若已有同名应用，先保存旧版副本。数据继续保留在 `~/Library/Application Support/com.ssothub.desktop/`。下载或启动临时包不等于本机已安装版本升级。
+校验通过后退出旧版，将 `.app` 放入所选应用目录；若已有同名应用，覆盖安装。数据继续保留在 `~/Library/Application Support/com.ssothub.desktop/`。下载或启动临时包不等于本机已安装版本升级。
 
 ## Windows x64
 
 `SSOT.Hub.windows.x64.exe` 为当前用户 NSIS 安装器。无 Authenticode 签名，可能显示 SmartScreen 提示；首次安装可能需要下载 WebView2。没有 Windows ARM64 原生包。
 
 ```powershell
-$ssotDir = Join-Path $env:TEMP ('ssot-hub-' + [guid]::NewGuid())
+$ssotDir = Join-Path $env:TEMP ('ssot-hub-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $ssotDir | Out-Null
-$base = 'https://github.com/melotusme/ssot-hub/releases/download/v0.2.2-preview.2'
+$base = 'https://github.com/melotusme/ssot-hub/releases/download/v0.3.0-preview.1'
 Invoke-WebRequest "$base/SSOT.Hub.windows.x64.exe" -OutFile (Join-Path $ssotDir 'SSOT.Hub.windows.x64.exe')
 Invoke-WebRequest "$base/SHA256SUMS" -OutFile (Join-Path $ssotDir 'SHA256SUMS')
 $lines = @(Get-Content (Join-Path $ssotDir 'SHA256SUMS') | Where-Object { $_ -match '^([0-9a-f]{64})  SSOT\.Hub\.windows\.x64\.exe$' })
