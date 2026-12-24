@@ -39,6 +39,8 @@ export const commands = {
 	shortcut_save: (path: string, revision: string, change: Change_Deserialize) => __TAURI_INVOKE<Source>("shortcut_save", { path, revision, change }),
 	shortcut_create_ahk: (path: string) => __TAURI_INVOKE<Source>("shortcut_create_ahk", { path }),
 	shortcut_application: (path: string) => __TAURI_INVOKE<[string, string]>("shortcut_application", { path }),
+	pet_report: () => __TAURI_INVOKE<PetReport_Serialize>("pet_report"),
+	pet_install: (change: PetChange) => __TAURI_INVOKE<PetDevice_Serialize>("pet_install", { change }),
 	mac_alert_targets: () => __TAURI_INVOKE<AlertTarget[]>("mac_alert_targets"),
 	mac_alerts: (alias: string, change: AlertChange_Deserialize | null) => __TAURI_INVOKE<AlertStatus_Serialize>("mac_alerts", { alias, change }),
 	ai_settings: () => __TAURI_INVOKE<AiSettings_Serialize>("ai_settings"),
@@ -289,6 +291,64 @@ export type MagpieConnection_Serialize = {
 };
 
 export type Op = "create" | "update" | "relate" | "retire";
+
+export type PetChange = {
+	alias: string,
+	token: string,
+	program: boolean,
+	packs: boolean,
+	styles: boolean,
+};
+
+export type PetDevice = PetDevice_Serialize | PetDevice_Deserialize;
+
+export type PetDevice_Deserialize = {
+	alias: string,
+	label: string,
+	platform: string,
+	error?: boolean,
+	installed?: string | null,
+	running?: boolean | null,
+	free?: number | null,
+	token?: string | null,
+	program?: boolean | null,
+	packs?: number | null,
+	styles?: number | null,
+	packsBytes?: number | null,
+	stylesBytes?: number | null,
+};
+
+export type PetDevice_Serialize = {
+	alias: string,
+	label: string,
+	platform: string,
+	error: boolean,
+	installed: string | null,
+	running: boolean | null,
+	free: number | null,
+	token: string | null,
+	program: boolean | null,
+	packs: number | null,
+	styles: number | null,
+	packsBytes: number | null,
+	stylesBytes: number | null,
+};
+
+export type PetReport = PetReport_Serialize | PetReport_Deserialize;
+
+export type PetReport_Deserialize = {
+	latest: string,
+	devices: PetDevice_Deserialize[],
+	packs: number,
+	styles: number,
+};
+
+export type PetReport_Serialize = {
+	latest: string,
+	devices: PetDevice_Serialize[],
+	packs: number,
+	styles: number,
+};
 
 export type Plan = Plan_Serialize | Plan_Deserialize;
 

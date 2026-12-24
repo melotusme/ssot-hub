@@ -2,7 +2,7 @@
 
 公开仓库：<https://github.com/melotusme/ssot-hub>，不需要 GitHub 登录。发行记录：<https://github.com/melotusme/ssot-hub/releases/tag/v0.3.0-preview.1>。
 
-0.3.0 在 Mac 桌面端增加[自动下载、安装和升级提醒管理](../README.md#macos-更新030)。打开页面只读取状态，不会自动修改系统设置。Windows 版不显示此入口。
+0.3.0 在 Mac 桌面端增加[自动下载、安装和升级提醒管理](../README.md#macos-更新030)和[桌宠管理](../README.md#桌宠管理030)。打开页面只读取状态。两个入口使用独立的本机设备清单，桌宠素材不随程序发布。Windows 版不显示这两个控制入口。
 
 这是桌面预览版，没有应用内自动更新。升级前在旧版「数据与备份」保存台账备份。可读入旧版快照，写入版本 4 后请统一使用新版客户端。
 

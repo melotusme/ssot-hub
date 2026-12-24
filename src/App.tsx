@@ -22,6 +22,7 @@ import {
   Link2,
   LoaderCircle,
   Monitor,
+  PawPrint,
   Plus,
   RefreshCw,
   Settings2,
@@ -56,6 +57,7 @@ import {
 import "./App.css";
 import "./responsive.css";
 import ShortcutsPage from "./ShortcutsPage";
+import CompanionsPage from "./CompanionsPage";
 import MacAlertsPage from "./MacAlertsPage";
 import SyncPanel from "./SyncPanel";
 import BackupPanel from "./BackupPanel";
@@ -85,7 +87,13 @@ const icons = {
 };
 const isMac = navigator.platform.startsWith("Mac");
 type View =
-  "overview" | Kind | "history" | "settings" | "shortcuts" | "mac-alerts";
+  | "overview"
+  | Kind
+  | "history"
+  | "settings"
+  | "shortcuts"
+  | "mac-alerts"
+  | "companions";
 type Modal =
   | { type: "edit"; asset: Asset }
   | { type: "link"; asset: Asset; relation?: string }
@@ -471,7 +479,9 @@ export default function App() {
             ? "应用快捷键"
             : view === "mac-alerts"
               ? "macOS 更新"
-              : names[view];
+              : view === "companions"
+                ? "桌宠管理"
+                : names[view];
   const goAsset = (a: Asset) => {
     setView(a.kind);
     setQuery("");
@@ -553,6 +563,15 @@ export default function App() {
             >
               <BellRing size={18} />
               macOS 更新
+            </button>
+          )}
+          {isMac && (
+            <button
+              className={view === "companions" ? "nav active" : "nav"}
+              onClick={() => navigate("companions")}
+            >
+              <PawPrint size={18} />
+              桌宠管理
             </button>
           )}
           {groups.map((g) => (
@@ -637,6 +656,7 @@ export default function App() {
               <option value="history">变更记录</option>
               <option value="settings">数据与备份 / 同步</option>
               <option value="shortcuts">应用快捷键</option>
+              {isMac && <option value="companions">桌宠管理</option>}
               {isMac && <option value="mac-alerts">macOS 更新</option>}
             </select>
           </label>
@@ -656,15 +676,18 @@ export default function App() {
                       ? "选好应用，设好按键，直接维护你的启动代码。"
                       : view === "mac-alerts"
                         ? "分别管理每台 Mac 的自动下载、自动安装和升级提醒。"
-                        : view === "settings"
-                          ? "为你的台账保留一份可恢复、可交接的副本。"
-                          : `集中管理${names[view]}，掌握状态、用途与关联。`}
+                        : view === "companions"
+                          ? "按设备检查桌宠程序、基础形象和画风，选择需要安装的内容。"
+                          : view === "settings"
+                            ? "为你的台账保留一份可恢复、可交接的副本。"
+                            : `集中管理${names[view]}，掌握状态、用途与关联。`}
               </p>
             </div>
             <div className="head-actions">
               {view !== "history" &&
                 view !== "settings" &&
                 view !== "mac-alerts" &&
+                view !== "companions" &&
                 view !== "shortcuts" && (
                   <>
                     <button
@@ -729,6 +752,8 @@ export default function App() {
             <ShortcutsPage />
           ) : view === "mac-alerts" ? (
             <MacAlertsPage />
+          ) : view === "companions" ? (
+            <CompanionsPage />
           ) : view === "settings" ? (
             <div className="settings-grid">
               <AiPanel />

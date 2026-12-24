@@ -11,6 +11,12 @@ backups/
 .env*
 !.env.example
 private/
+panepals.json
+mac-update-targets.json
+Packs/
+Styles/
+changes.zip
+__pycache__/
 *.tgz
 src-tauri/gen/
 src-tauri/.cargo/
